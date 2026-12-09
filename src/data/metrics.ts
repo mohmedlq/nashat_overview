@@ -116,13 +116,13 @@ export const SAUDI_REGIONS = [
 ];
 
 export const VERCEL_ANALYTICS_DATA = {
-  visitors30d: '1,500',
-  pageViews30d: '5,909',
+  visitors30d: '3,009',
+  pageViews30d: '11,191',
   bounceRate: '39%',
   topRoutes: [
-    { path: '/', visitors: 649, labelAr: 'الرئيسية', labelEn: 'Home' },
-    { path: '/generator', visitors: 616, labelAr: 'المساعد الذكي (المولد)', labelEn: 'Generator' },
-    { path: '/reports', visitors: 555, labelAr: 'تقارير النشاط', labelEn: 'Reports' }
+    { path: '/generator', visitors: '1.3K', labelAr: 'المساعد الذكي (المولد)', labelEn: 'Generator' },
+    { path: '/', visitors: '1.2K', labelAr: 'الرئيسية', labelEn: 'Home' },
+    { path: '/reports', visitors: '1K', labelAr: 'تقارير النشاط', labelEn: 'Reports' }
   ],
   topReferrers: [
     { source: 'vercel.com', visitors: 27 },

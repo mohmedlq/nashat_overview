@@ -65,6 +65,7 @@ export interface TimelineMilestone {
 export interface TestimonialSlot {
   id: number;
   imageSrc?: string;
+  linkUrl?: string;
   captionAr?: string;
   captionEn?: string;
   aspectRatio: string;

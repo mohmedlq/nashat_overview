@@ -8,9 +8,10 @@ import { TestimonialSlot } from '../types';
 export const TESTIMONIAL_SLOTS: TestimonialSlot[] = [
   {
     id: 1,
-    imageSrc: '', // Leave empty to display neutral placeholder, or provide path to uploaded screenshot
-    captionAr: 'رسالة إشادة من مشرف نشاط بمناسبة اليوم الوطني',
-    captionEn: 'Supervisor feedback on Saudi National Day report generation',
+    imageSrc: '/assets/nashat-testimonial-x.jpg',
+    linkUrl: 'https://x.com/HsM0help/status/2110658711861481637',
+    captionAr: 'منشور إشادة من حساب مساعدة المعلمين والمعلمات (@HsM0help) على منصة X',
+    captionEn: 'Post by @HsM0help on X highlighting Nashat for teachers and activity leaders',
     aspectRatio: 'aspect-[4/3]'
   },
   {

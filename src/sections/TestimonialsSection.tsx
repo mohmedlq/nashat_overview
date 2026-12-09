@@ -2,7 +2,7 @@ import React from 'react';
 import { useLanguage } from '../app/providers/LanguageContext';
 import { SectionWrapper } from '../components/layout/SectionWrapper';
 import { TESTIMONIAL_SLOTS, TESTIMONIAL_PLACEHOLDER_TEXT } from '../data/testimonials';
-import { Image as ImageIcon, MessageSquareQuote, FileText } from 'lucide-react';
+import { Image as ImageIcon, MessageSquareQuote, FileText, ExternalLink } from 'lucide-react';
 
 export const TestimonialsSection: React.FC = () => {
   const { isArabic } = useLanguage();
@@ -45,12 +45,29 @@ export const TestimonialsSection: React.FC = () => {
                 <div className={`relative w-full ${slot.aspectRatio} bg-[#101612] flex flex-col items-center justify-center p-6 text-center border-b border-white/5 overflow-hidden`}>
                   
                   {hasImage ? (
-                    <img
-                      src={slot.imageSrc}
-                      alt={caption || `Testimonial ${slot.id}`}
-                      className="w-full h-full object-contain transform group-hover:scale-[1.02] transition-transform duration-300"
-                      loading="lazy"
-                    />
+                    slot.linkUrl ? (
+                      <a
+                        href={slot.linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full h-full block"
+                        title={isArabic ? 'عرض التغريدة الأصلية على منصة X' : 'View original post on X'}
+                      >
+                        <img
+                          src={slot.imageSrc}
+                          alt={caption || `Testimonial ${slot.id}`}
+                          className="w-full h-full object-contain transform group-hover:scale-[1.02] transition-transform duration-300"
+                          loading="lazy"
+                        />
+                      </a>
+                    ) : (
+                      <img
+                        src={slot.imageSrc}
+                        alt={caption || `Testimonial ${slot.id}`}
+                        className="w-full h-full object-contain transform group-hover:scale-[1.02] transition-transform duration-300"
+                        loading="lazy"
+                      />
+                    )
                   ) : (
                     /* Clean, Restrained Neutral Placeholder */
                     <div className="space-y-3 flex flex-col items-center justify-center">
@@ -82,9 +99,21 @@ export const TestimonialsSection: React.FC = () => {
                     <span className="line-clamp-1">{caption}</span>
                   </div>
 
-                  <span className="font-mono text-[10px] text-gray-500 uppercase flex-shrink-0 ms-2">
-                    {hasImage ? 'Uploaded' : 'Ready'}
-                  </span>
+                  {slot.linkUrl ? (
+                    <a
+                      href={slot.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[#D4C198] hover:underline flex-shrink-0 ms-2"
+                    >
+                      <span>{isArabic ? 'عرض المنشور' : 'View Post'}</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  ) : (
+                    <span className="font-mono text-[10px] text-gray-500 uppercase flex-shrink-0 ms-2">
+                      {hasImage ? 'Uploaded' : 'Ready'}
+                    </span>
+                  )}
                 </div>
               </div>
             );

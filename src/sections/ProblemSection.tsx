@@ -1,92 +1,74 @@
 import React from 'react';
 import { useLanguage } from '../app/providers/LanguageContext';
-import { SectionWrapper } from '../components/layout/SectionWrapper';
-import { FileText, Radio, Clock, Layers, AlertCircle, Sparkles } from 'lucide-react';
+import { CORE_CAPABILITIES } from '../data/project';
+import { Check } from 'lucide-react';
 
 export const ProblemSection: React.FC = () => {
   const { isArabic, t } = useLanguage();
 
-  const problemIcons = [
-    <FileText className="w-5 h-5 text-[#B39A63]" key="doc" />,
-    <Radio className="w-5 h-5 text-[#B39A63]" key="radio" />,
-    <Clock className="w-5 h-5 text-[#B39A63]" key="clock" />,
-    <Layers className="w-5 h-5 text-[#B39A63]" key="layers" />
-  ];
-
   return (
-    <SectionWrapper
-      id="problem"
-      sectionNumber="02"
-      badgeText={t.problem.badge}
-      title={t.problem.title}
-      subtitle={t.problem.subtitle}
-    >
-      <div className="space-y-12">
+    <section id="story" className="py-20 sm:py-28 border-b border-white/5">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-16">
         
-        {/* Core Problem Manifesto Banner */}
-        <div className="relative rounded-2xl bg-gradient-to-r from-[#17221C] via-[#141E18] to-[#121A15] border border-[#B39A63]/30 p-6 sm:p-8 overflow-hidden shadow-lg">
-          <div className="absolute top-0 end-0 p-8 opacity-10 pointer-events-none">
-            <AlertCircle className="w-36 h-36 text-[#B39A63]" />
-          </div>
-
-          <div className="relative z-10 max-w-4xl space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase text-[#D4C198] tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-[#B39A63]" />
-              <span>{t.problem.coreMessageTitle}</span>
-            </div>
-            <p className="text-lg sm:text-2xl font-medium text-white leading-relaxed">
-              "{t.problem.coreMessageText}"
-            </p>
-            <div className="text-xs text-[#9CA8A2] pt-1">
-              {isArabic 
-                ? 'تشخيص ميداني دقيق: الوقت الضائع في كتابة الديباجات والتنسيق اليدوي هو وقت مقتطع مباشرة من توجيه الطلاب وإثراء الأنشطة الحية.'
-                : 'Field Diagnosis: Every hour consumed by clerical reformatting is an hour subtracted from student engagement and program mentoring.'}
-            </div>
-          </div>
+        {/* Section Heading */}
+        <div className="max-w-2xl space-y-3">
+          <h2 className="text-2xl sm:text-4xl font-bold text-white">
+            {isArabic ? 'لماذا بُنيت منصة نشاط؟' : 'Why Nashat?'}
+          </h2>
+          <p className="text-sm sm:text-base text-[#9CA8A2] leading-relaxed">
+            {t.problem.coreMessageText}
+          </p>
         </div>
 
-        {/* 4 Problem Categories - Asymmetric Editorial Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {t.problem.cards.map((card, index) => (
-            <div
-              key={card.id}
-              className="group relative rounded-xl bg-[#151E19] border border-[#B39A63]/20 hover:border-[#B39A63]/50 p-6 sm:p-8 transition-all hover:bg-[#18231D]"
-            >
-              {/* Card Header with Number and Icon */}
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-lg bg-[#111714] border border-[#B39A63]/30 flex items-center justify-center">
-                  {problemIcons[index]}
+        {/* Clean 2-Column Editorial Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+          
+          {/* Column 1: The 4 Real Problems */}
+          <div className="space-y-6">
+            <h3 className="text-sm font-mono uppercase tracking-wider text-[#B39A63] border-b border-white/10 pb-3">
+              {isArabic ? 'التحديات الميدانية' : 'The Field Challenges'}
+            </h3>
+
+            <div className="space-y-6">
+              {t.problem.cards.map(card => (
+                <div key={card.id} className="space-y-1.5">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs text-[#B39A63]">{card.num}</span>
+                    <h4 className="text-base font-semibold text-white">{card.title}</h4>
+                  </div>
+                  <p className="text-sm text-[#9CA8A2] leading-relaxed ps-6">
+                    {card.desc}
+                  </p>
                 </div>
-                <span className="font-mono text-sm font-bold text-[#B39A63]/60">
-                  {card.num}
-                </span>
-              </div>
-
-              {/* Title */}
-              <h3 className="text-xl font-bold text-white mb-2.5 group-hover:text-[#D4C198] transition-colors">
-                {card.title}
-              </h3>
-
-              {/* Detailed Real Pain Description */}
-              <p className="text-sm sm:text-base text-[#9CA8A2] leading-relaxed">
-                {card.desc}
-              </p>
-
-              {/* Contextual Friction Breakdown */}
-              <div className="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-[#D4C198]/80 font-mono">
-                <span>
-                  {index === 0 && (isArabic ? '• إعادة كتابة مستمرة لنفس الهياكل' : '• Continuous re-typing of identical layouts')}
-                  {index === 1 && (isArabic ? '• ضغط التحضير الصباحي المتكرر' : '• Recurring morning assembly pressure')}
-                  {index === 2 && (isArabic ? '• استنزاف ساعات العمل الميداني' : '• Administrative exhaustion of educator hours')}
-                  {index === 3 && (isArabic ? '• تنقل مرهق بين 4+ برامج مختلفة' : '• Friction across 4+ disconnected tools')}
-                </span>
-              </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
 
+          {/* Column 2: The 8 Core Capabilities */}
+          <div className="space-y-6">
+            <h3 className="text-sm font-mono uppercase tracking-wider text-emerald-400 border-b border-white/10 pb-3">
+              {isArabic ? 'قدرات المنصة الحالية' : 'Core Platform Capabilities'}
+            </h3>
+
+            <ul className="space-y-4">
+              {CORE_CAPABILITIES.map(cap => (
+                <li key={cap.id} className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-[#B39A63] flex-shrink-0 mt-1" />
+                  <div className="space-y-0.5">
+                    <div className="text-sm font-semibold text-white">
+                      {isArabic ? cap.titleAr : cap.titleEn}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#9CA8A2] leading-relaxed">
+                      {isArabic ? cap.descAr : cap.descEn}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+        </div>
       </div>
-    </SectionWrapper>
+    </section>
   );
 };
-

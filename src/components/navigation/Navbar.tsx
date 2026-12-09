@@ -119,7 +119,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Right Controls: Language Switcher, Platform Link & GitHub */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
             <LanguageSwitcher />
 
             {/* Official Platform External CTA */}
@@ -127,10 +127,11 @@ export const Navbar: React.FC = () => {
               href={PROJECT_INFO.urls.platform}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#B39A63] hover:bg-[#C2A870] text-[#111714] text-xs sm:text-sm font-semibold shadow-sm transition-all hover:shadow-[0_0_15px_rgba(179,154,99,0.35)] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#B39A63] hover:bg-[#C2A870] text-[#111714] text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer whitespace-nowrap"
               title={isArabic ? 'فتح منصة نشاط الحية في نافذة جديدة' : 'Open live Nashat platform in a new tab'}
             >
-              <span>{t.common.visitPlatform}</span>
+              <span className="hidden sm:inline">{t.common.visitPlatform}</span>
+              <span className="sm:hidden">{isArabic ? 'المنصة' : 'Visit'}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
 

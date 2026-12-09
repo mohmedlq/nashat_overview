@@ -12,21 +12,37 @@ export const Footer: React.FC = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/5">
           
           {/* Logo & Identity */}
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#141E18] border border-[#B39A63]/30 p-1.5 flex items-center justify-center">
-              <img
-                src="/assets/nashat-logo.png"
-                alt="شعار نشاط"
-                className="w-full h-full object-contain"
-              />
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-[#141E18] border border-[#B39A63]/30 p-1.5 flex items-center justify-center">
+                <img
+                  src="/assets/nashat-logo.png"
+                  alt="شعار نشاط"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div>
+                <div className="font-bold text-white text-base">
+                  {isArabic ? PROJECT_INFO.name.ar : PROJECT_INFO.name.en}
+                </div>
+                <div className="text-xs text-[#B39A63]">
+                  {isArabic ? PROJECT_INFO.tagline.ar : PROJECT_INFO.tagline.en}
+                </div>
+              </div>
             </div>
-            <div>
-              <div className="font-bold text-white text-base">
-                {isArabic ? PROJECT_INFO.name.ar : PROJECT_INFO.name.en}
-              </div>
-              <div className="text-xs text-[#B39A63]">
-                {isArabic ? PROJECT_INFO.tagline.ar : PROJECT_INFO.tagline.en}
-              </div>
+
+            <span className="hidden sm:inline-block h-6 w-px bg-white/10" />
+
+            {/* Owner Brand: Quenric */}
+            <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#141E18] border border-white/10">
+              <img
+                src="/assets/QUENRIC1.svg"
+                alt="Quenric Logo"
+                className="h-5 w-auto object-contain"
+              />
+              <span className="text-xs text-gray-300 font-medium">
+                {isArabic ? 'المالك: Quenric' : 'Owned by Quenric'}
+              </span>
             </div>
           </div>
 

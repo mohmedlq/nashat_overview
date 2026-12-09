@@ -1,4 +1,5 @@
 import React from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { LanguageProvider } from './providers/LanguageContext';
 import { Navbar } from '../components/navigation/Navbar';
 import { HeroSection } from '../sections/HeroSection';
@@ -32,6 +33,7 @@ export const App: React.FC = () => {
   return (
     <LanguageProvider>
       <AppContent />
+      <Analytics />
     </LanguageProvider>
   );
 };
